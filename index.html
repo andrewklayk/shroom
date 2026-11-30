@@ -112,7 +112,7 @@
     <span title="Їстівний визачили як неїстівний">Пропустили: <b id="missed">0</b></span>
     <span title="З'їли неїстівний, але не отруйний">Поригали: <b id="rygaem">0</b></span>
     <span title="З'їли отруйний">Смерті: <b id="deaths">0</b></span>
-    <span id="amanitas" hidden>З'ЇЛИ МУХОМОРІВ: <b id="amanitas">0</b></span>
+    <span id="amanitas-box" hidden>З'ЇЛИ МУХОМОРІВ: <b id="amanitas">0</b></span>
   </div>
 
   <div class="photo"><img id="photo" alt="Ігор Гриб" hidden></div>
@@ -257,10 +257,10 @@ function answer(choice) {
 
   
   if (state.current[FIELDS.latin].includes("Amanita") && choice === "edible" && !right) {
-    verdict.textContent = "З'ЇЛИ МУХОМОР!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!";
+    verdict.textContent = "З'ЇЛИ МУХОМОР!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!";
     state.amanitas++;
-    $("amanitas").hidden = false;
-    document.querySelectorAll("#choices button").forEach((b) => (b.disabled = true));
+    $("amanitas-box").hidden = false;
+    $("amanitas").textContent = state.amanitas;
   }
   
   $("score").textContent = state.score;
