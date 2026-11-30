@@ -109,6 +109,7 @@
   <div class="score">
      <span>Очьки: <b id="score">0</b> / <b id="rounds">0</b></span>
     <span>З'їли: <b id="eaten">0</b></span>
+    <span>Пропустили: <b id="missed">0</b></span>
     <span>Поригали: <b id="rygaem">0</b></span>
     <span>Смерті: <b id="deaths">0</b></span>
   </div>
@@ -151,7 +152,7 @@ const FIELDS = { common: "common_name", latin: "scientific_name", edibility: "ed
 const MAX_IMAGE_RETRIES = 5;
 
 const $ = (id) => document.getElementById(id);
-const state = { species: [], current: null, score: 0, rounds: 0, eaten: 0, rygaem: 0, answered: false, deaths: 0 };
+const state = { species: [], current: null, score: 0, rounds: 0, eaten: 0, missed: 0, rygaem: 0, answered: false, deaths: 0 };
 
 function normalize(value) {
   const v = String(value || "").trim().toLowerCase();
@@ -245,11 +246,13 @@ function answer(choice) {
   if (full_truth === "inedible" && choice === "edible") {state.rygaem++}
   if (full_truth === "conditional" && choice === "edible") {state.eaten++}
   if (full_truth === "edible" && choice === "edible") {state.eaten++}
+  if (truth === "edible" && choice === "inedible") {state.missed++}
 
   $("score").textContent = state.score;
   $("rounds").textContent = state.rounds;
   $("deaths").textContent = state.deaths;
   $("eaten").textContent = state.eaten;
+  $("missed").textContent = state.missed;
   $("rygaem").textContent = state.rygaem;
 
   const verdict = $("verdict");
