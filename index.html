@@ -107,11 +107,12 @@
   <p class="sub">Їсиш чи ссиш?</p>
 
   <div class="score">
-     <span>Очьки: <b id="score">0</b> / <b id="rounds">0</b></span>
-    <span>З'їли: <b id="eaten">0</b></span>
-    <span>Пропустили: <b id="missed">0</b></span>
-    <span>Поригали: <b id="rygaem">0</b></span>
-    <span>Смерті: <b id="deaths">0</b></span>
+    <span>Очьки: <b id="score">0</b> / <b id="rounds">0</b></span>
+    <span title="Правильно визачили їстівний">З'їли: <b id="eaten">0</b></span>
+    <span title="Їстівний визачили як неїстівний">Пропустили: <b id="missed">0</b></span>
+    <span title="З'їли неїстівний, але не отруйний">Поригали: <b id="rygaem">0</b></span>
+    <span title="З'їли отруйний">Смерті: <b id="deaths">0</b></span>
+    <span id="amanitas" hidden>З'ЇЛИ МУХОМОРІВ: <b id="amanitas">0</b></span>
   </div>
 
   <div class="photo"><img id="photo" alt="Ігор Гриб" hidden></div>
@@ -152,7 +153,7 @@ const FIELDS = { common: "common_name", latin: "scientific_name", edibility: "ed
 const MAX_IMAGE_RETRIES = 5;
 
 const $ = (id) => document.getElementById(id);
-const state = { species: [], current: null, score: 0, rounds: 0, eaten: 0, missed: 0, rygaem: 0, answered: false, deaths: 0 };
+const state = { species: [], current: null, score: 0, rounds: 0, eaten: 0, missed: 0, rygaem: 0, amanitas: 0, answered: false, deaths: 0 };
 
 function normalize(value) {
   const v = String(value || "").trim().toLowerCase();
@@ -248,13 +249,6 @@ function answer(choice) {
   if (full_truth === "edible" && choice === "edible") {state.eaten++}
   if (truth === "edible" && choice === "inedible") {state.missed++}
 
-  $("score").textContent = state.score;
-  $("rounds").textContent = state.rounds;
-  $("deaths").textContent = state.deaths;
-  $("eaten").textContent = state.eaten;
-  $("missed").textContent = state.missed;
-  $("rygaem").textContent = state.rygaem;
-
   const verdict = $("verdict");
   verdict.className = "verdict " + (right ? "right" : "wrong");
   verdict.textContent =
@@ -263,8 +257,19 @@ function answer(choice) {
 
   
   if (state.current[FIELDS.latin].includes("Amanita") && choice === "edible" && !right) {
-    verdict.textContent = "З'ЇЛИ МУХОМОР!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+    verdict.textContent = "З'ЇЛИ МУХОМОР!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!";
+    state.amanitas++;
+    $("amanitas").hidden == false;
+    document.querySelectorAll("#choices button").forEach((b) => (b.disabled = true));
   }
+  
+  $("score").textContent = state.score;
+  $("rounds").textContent = state.rounds;
+  $("deaths").textContent = state.deaths;
+  $("eaten").textContent = state.eaten;
+  $("missed").textContent = state.missed;
+  $("rygaem").textContent = state.rygaem;
+  $("amanitas").textContent = state.amanitas
 
   $("result").className = "result " + (right ? "right" : "wrong");
   $("name").innerHTML = "";
