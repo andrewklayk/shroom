@@ -259,7 +259,7 @@ function answer(choice) {
   if (state.current[FIELDS.latin].includes("Amanita") && choice === "edible" && !right) {
     verdict.textContent = "З'ЇЛИ МУХОМОР!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!";
     state.amanitas++;
-    $("amanitas").hidden == false;
+    $("amanitas").hidden = false;
     document.querySelectorAll("#choices button").forEach((b) => (b.disabled = true));
   }
   
